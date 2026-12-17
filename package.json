@@ -31,19 +31,19 @@
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.9",
     "arctic": "^3.7.0",
-    "astro": "^7.4.13",
+    "astro": "^7.5.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.66.0",
     "@types/bun": "^1.4.5",
-    "knip": "^6.49.0",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
+    "knip": "^6.56.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "typescript": "~6.0.3",
-    "wrangler": "^4.169.1"
+    "wrangler": "^4.173.1"
   },
   "overrides": {
     "ws": "^8.23.0"
