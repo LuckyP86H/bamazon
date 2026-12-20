@@ -46,7 +46,8 @@
     "wrangler": "^4.173.1"
   },
   "overrides": {
-    "ws": "^8.23.0"
+    "ws": "^8.23.0",
+    "@emnapi/runtime": "1.11.3"
   },
   "engines": {
     "node": ">=22.23.4"
