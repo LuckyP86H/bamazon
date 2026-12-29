@@ -1,6 +1,6 @@
 /**
  * Records docs/bamazon-tour.gif from the real app: builds it, resets the local database, starts
- * `wrangler dev`, walks through every main use case, and stitches the screenshots with ffmpeg.
+ * `astro preview`, walks through every main use case, and stitches the screenshots with ffmpeg.
  *
  *   bun run gif        (needs ffmpeg on the PATH)
  */
@@ -24,24 +24,11 @@ execSync("bun run db:reset:preview", {
   env: { ...process.env, CI: "1" },
 });
 
-const server = spawn(
-  "bunx",
-  [
-    "wrangler",
-    "dev",
-    "-c",
-    "dist/server/wrangler.json",
-    "--ip",
-    "127.0.0.1",
-    "--port",
-    String(PORT),
-  ],
-  {
-    cwd: root,
-    stdio: "ignore",
-    detached: true,
-  },
-);
+const server = spawn("bunx", ["astro", "preview", "--host", "127.0.0.1", "--port", String(PORT)], {
+  cwd: root,
+  stdio: "ignore",
+  detached: true,
+});
 
 async function waitForServer() {
   for (let attempt = 0; attempt < 120; attempt++) {

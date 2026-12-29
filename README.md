@@ -30,7 +30,7 @@ Two kinds of AI, each doing the job it is suited to: a language model does the _
 
 ### Configuration
 
-Set these as Worker secrets/vars in production (`bunx wrangler secret put …`) or in `.dev.vars` locally. Every one is optional.
+Set these as Worker secrets/vars in production (`bunx cf workers secrets update …`) or in `.dev.vars` locally. Every one is optional.
 
 | Variable            | What it does                                                                                                                                                                                                                                                                  |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -60,7 +60,7 @@ bun run dev          # resets the local database, seeds the demo catalogue, and 
 Open http://localhost:4321. To try the back office locally, build and start the app once, then create a local staff session:
 
 ```sh
-bun run preview      # builds the app and serves it with wrangler at http://127.0.0.1:4321
+bun run preview      # builds the app and serves it locally at http://127.0.0.1:4321
 bun run staff:local  # prints a cookie: paste it into DevTools as bamazon_staff=… to open /manage
 ```
 
@@ -77,12 +77,16 @@ bun run gif          # re-records docs/bamazon-tour.gif (needs ffmpeg)
 
 ### Deploy
 
-1. Create a D1 database (`bunx wrangler d1 create bamazon`) and put its ID in `wrangler.jsonc`.
-2. Apply the migrations and seed the catalogue: `bunx wrangler d1 migrations apply bamazon --remote`, then `bunx wrangler d1 execute bamazon --remote --file=seed/products.sql`.
-3. Set the GitHub OAuth app secrets: `bunx wrangler secret put GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`. Add `STAFF_GITHUB_LOGINS` as a comma-separated list of staff logins.
-4. Deploy: `bun run deploy`. It builds, applies any pending migrations to the remote database, then deploys. A failed migration stops the deploy, so the previous version stays live. The built Worker config is in `dist/server/wrangler.json`.
+Configuration lives in `cloudflare.config.ts` (the `@astrojs/cloudflare` 15 / `cf` CLI setup; there is no `wrangler.jsonc`).
 
-With Workers Builds, keep the deploy command as `bun run deploy`, and give its API token the **D1: Edit** permission (My Profile > API Tokens). The token Cloudflare creates by default doesn't include it.
+1. Create the production D1 database (`bunx cf d1 create --name bamazon`) and put its ID in `cloudflare.config.ts` and the `deploy`/`db:*` scripts in `package.json`.
+2. Apply the migrations and seed the catalogue: `bunx cf d1 migrations apply <database-id> --dir migrations`, then `bun scripts/d1-seed.ts --remote <database-id>`.
+3. Set the GitHub OAuth app secrets: `bunx cf workers secrets update GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`. Add `STAFF_GITHUB_LOGINS` as a comma-separated list of staff logins.
+4. Deploy: `bun run deploy`. It builds, applies any pending migrations to the production database, then deploys the prebuilt output (`.cloudflare/output/v1/`). A failed migration stops the deploy, so the previous version stays live.
+
+Preview deployments use a **separate** D1 database (`bamazon-preview`), never production: `bun run deploy:preview` initialises it (migrations + seed, via `bun run db:init:preview`) and then runs `cf previews deploy`, which rebuilds with the preview binding. Pin a specific preview database with `BAMAZON_PREVIEW_DB_ID`.
+
+With Workers Builds, set the build command to `bun install && bun run build`, the deploy command to `bun run deploy`, and the preview command to `bun run deploy:preview` — the preview command must never run the production migration. Give the build API token the **D1: Edit** permission (My Profile > API Tokens); the token Cloudflare creates by default doesn't include it.
 
 Migrations run while the old version is still serving, so keep them additive: add columns and tables first, and remove old ones in a later release.
 
