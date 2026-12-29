@@ -80,6 +80,12 @@ bun run gif          # re-records docs/bamazon-tour.gif (needs ffmpeg)
 1. Create a D1 database (`bunx wrangler d1 create bamazon`) and put its ID in `wrangler.jsonc`.
 2. Apply the migrations and seed the catalogue: `bunx wrangler d1 migrations apply bamazon --remote`, then `bunx wrangler d1 execute bamazon --remote --file=seed/products.sql`.
 3. Set the GitHub OAuth app secrets: `bunx wrangler secret put GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`. Add `STAFF_GITHUB_LOGINS` as a comma-separated list of staff logins.
-4. Deploy: `bun run deploy`. The built Worker config is in `dist/server/wrangler.json`.
+4. Deploy: `bun run deploy`. It builds, applies any pending migrations to the remote database, then deploys. A failed migration stops the deploy, so the previous version stays live. The built Worker config is in `dist/server/wrangler.json`.
+
+With Workers Builds, keep the deploy command as `bun run deploy`, and give its API token the **D1: Edit** permission (My Profile > API Tokens). The token Cloudflare creates by default doesn't include it.
+
+Migrations run while the old version is still serving, so keep them additive: add columns and tables first, and remove old ones in a later release.
+
+A scheduled [smoke test](.github/workflows/smoke.yml) checks the live shop every day. Set the `DEPLOY_URL` repository variable to point it somewhere else.
 
 The GitHub OAuth app needs the callback `https://<your-worker>/auth/github/callback`. For local sign-in, use `http://localhost:4321/auth/github/callback`. Copy `.dev.vars.example` to `.dev.vars` to set the values for local development.
