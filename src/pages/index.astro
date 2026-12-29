@@ -38,42 +38,55 @@ const allHref = (extra: Record<string, string | undefined>) => {
     <p>Electronics, books, clothing, kitchen and sports. Prices are final and stock is live.</p>
   </section>
 
-  {
-    featured && (
-      <section class="panel" aria-labelledby="deal-title" style="margin-bottom: 20px;">
-        <p class="dept">Deal of the day</p>
-        <h2 id="deal-title">
-          {featured.emoji} {featured.name} — {formatUsd(featured.price_cents)}
-        </h2>
-        <p>{featured.description}</p>
-        <p>
-          <a href={`/products/${encodeURIComponent(featured.id)}`}>See the deal</a>
-        </p>
-      </section>
-    )
-  }
+  {featured && (
+    <section class="panel" aria-labelledby="deal-title" style="margin-bottom: 20px">
+      <p class="dept">Deal of the day</p>
+      <h2 id="deal-title">
+        {featured.emoji} {featured.name} — {formatUsd(featured.price_cents)}
+      </h2>
+      <p>{featured.description}</p>
+      <p>
+        <a href={`/products/${encodeURIComponent(featured.id)}`}>See the deal</a>
+      </p>
+    </section>
+  )}
 
-  <form method="get" action="/concierge" class="panel" role="search" style="margin-bottom: 20px;">
+  <form method="get" action="/concierge" class="panel" role="search" style="margin-bottom: 20px">
     <div class="field">
       <label for="ask">Or describe what you're looking for</label>
-      <input id="ask" name="ask" type="text" maxlength="200" placeholder="a gift under $50 for someone who hikes" autocomplete="off" />
+      <input
+        id="ask"
+        name="ask"
+        type="text"
+        maxlength="200"
+        placeholder="a gift under $50 for someone who hikes"
+        autocomplete="off"
+      />
     </div>
-    <div style="margin-top: 12px;"><button type="submit" class="ghost">Ask the concierge</button></div>
+    <div style="margin-top: 12px">
+      <button type="submit" class="ghost">
+        Ask the concierge
+      </button>
+    </div>
   </form>
 
   <nav class="chips" aria-label="Departments">
-    <a class="chip" href={allHref({ dept: undefined })} aria-current={departmentId === undefined ? "true" : undefined}>All</a>
-    {
-      departments.map((department) => (
-        <a
-          class="chip"
-          href={allHref({ dept: String(department.id) })}
-          aria-current={departmentId === department.id ? "true" : undefined}
-        >
-          {department.name}
-        </a>
-      ))
-    }
+    <a
+      class="chip"
+      href={allHref({ dept: undefined })}
+      aria-current={departmentId === undefined ? "true" : undefined}
+    >
+      All
+    </a>
+    {departments.map((department) => (
+      <a
+        class="chip"
+        href={allHref({ dept: String(department.id) })}
+        aria-current={departmentId === department.id ? "true" : undefined}
+      >
+        {department.name}
+      </a>
+    ))}
   </nav>
 
   <div class="toolbar">
@@ -84,28 +97,40 @@ const allHref = (extra: Record<string, string | undefined>) => {
     <form method="get" action="/" class="inline">
       {q && <input type="hidden" name="q" value={q} />}
       {departmentId && <input type="hidden" name="dept" value={String(departmentId)} />}
-      <label for="sort" class="sr-only">Sort by</label>
+      <label for="sort" class="sr-only">
+        Sort by
+      </label>
       <select id="sort" name="sort">
-        <option value="featured" selected={sort === "featured"}>Featured</option>
-        <option value="price-asc" selected={sort === "price-asc"}>Price: low to high</option>
-        <option value="price-desc" selected={sort === "price-desc"}>Price: high to low</option>
-        <option value="stock-asc" selected={sort === "stock-asc"}>Stock: lowest first</option>
+        <option value="featured" selected={sort === "featured"}>
+          Featured
+        </option>
+        <option value="price-asc" selected={sort === "price-asc"}>
+          Price: low to high
+        </option>
+        <option value="price-desc" selected={sort === "price-desc"}>
+          Price: high to low
+        </option>
+        <option value="stock-asc" selected={sort === "stock-asc"}>
+          Stock: lowest first
+        </option>
       </select>
-      <button type="submit" class="ghost">Sort</button>
+      <button type="submit" class="ghost">
+        Sort
+      </button>
     </form>
   </div>
 
-  {
-    products.length === 0 ? (
-      <p class="empty">No products match. Try another search or <a href="/">clear the filters</a>.</p>
-    ) : (
-      <ul class="grid">
-        {products.map((product) => (
-          <li>
-            <ProductCard product={product} />
-          </li>
-        ))}
-      </ul>
-    )
-  }
+  {products.length === 0 ? (
+    <p class="empty">
+      No products match. Try another search or <a href="/">clear the filters</a>.
+    </p>
+  ) : (
+    <ul class="grid">
+      {products.map((product) => (
+        <li>
+          <ProductCard product={product} />
+        </li>
+      ))}
+    </ul>
+  )}
 </Layout>

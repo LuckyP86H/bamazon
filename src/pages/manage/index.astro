@@ -35,29 +35,47 @@ const draft = {
   <p class="dept">Back office · managers</p>
   <h1>Inventory</h1>
   <p class="muted">
-    <a href="/manage/merchandising">Merchandising — restock urgency, deal of the day, order drafts</a>
+    <a href="/manage/merchandising">
+      Merchandising — restock urgency, deal of the day, order drafts
+    </a>
     · <a href="/manage/departments">Department sales</a>
   </p>
   <p class="muted">
     Signed in as {staff}.
-    <form method="post" action="/logout" class="inline" style="display: inline;">
-      <button type="submit" class="ghost">Sign out</button>
+    <form method="post" action="/logout" class="inline" style="display: inline">
+      <button type="submit" class="ghost">
+        Sign out
+      </button>
     </form>
   </p>
 
   <dl class="stat-row">
-    <div class="stat"><dt>Products</dt><dd>{products.length}</dd></div>
-    <div class="stat"><dt>Units on shelf</dt><dd>{unitsOnShelf}</dd></div>
-    <div class="stat"><dt>Low stock</dt><dd>{low.length}</dd></div>
-    <div class="stat"><dt>Lifetime sales</dt><dd>{formatUsd(salesCents)}</dd></div>
+    <div class="stat">
+      <dt>Products</dt>
+      <dd>{products.length}</dd>
+    </div>
+    <div class="stat">
+      <dt>Units on shelf</dt>
+      <dd>{unitsOnShelf}</dd>
+    </div>
+    <div class="stat">
+      <dt>Low stock</dt>
+      <dd>{low.length}</dd>
+    </div>
+    <div class="stat">
+      <dt>Lifetime sales</dt>
+      <dd>{formatUsd(salesCents)}</dd>
+    </div>
   </dl>
 
   {low.length > 0 && (
-    <section class="panel" aria-labelledby="low-title" style="margin-bottom: 20px;">
+    <section class="panel" aria-labelledby="low-title" style="margin-bottom: 20px">
       <h2 id="low-title">Low stock (under {LOW_STOCK})</h2>
       <ul>
         {low.map((product) => (
-          <li>{product.emoji} {product.name}: <strong>{product.stock}</strong> left</li>
+          <li>
+            {product.emoji} {product.name}: <strong>{product.stock}</strong> left
+          </li>
         ))}
       </ul>
     </section>
@@ -69,8 +87,12 @@ const draft = {
         <tr>
           <th scope="col">Product</th>
           <th scope="col">Department</th>
-          <th scope="col" class="num">Price</th>
-          <th scope="col" class="num">Stock</th>
+          <th scope="col" class="num">
+            Price
+          </th>
+          <th scope="col" class="num">
+            Stock
+          </th>
           <th scope="col">Restock</th>
           <th scope="col">Listing</th>
         </tr>
@@ -82,16 +104,26 @@ const draft = {
             <tr data-stock={status}>
               <td>
                 <span aria-hidden="true">{product.emoji}</span> {product.name}
-                <br /><small class="muted">{product.id}</small>
+                <br />
+                <small class="muted">{product.id}</small>
               </td>
               <td>{product.department}</td>
               <td class="num">
                 <form method="post" action="/api/manage/price" class="inline">
                   <input type="hidden" name="productId" value={product.id} />
                   <input type="hidden" name="back" value="/manage" />
-                  <label class="sr-only" for={`price-${product.id}`}>New price for {product.name}</label>
-                  <input id={`price-${product.id}`} name="priceCents" inputmode="decimal" value={(product.price_cents / 100).toFixed(2)} />
-                  <button type="submit" class="ghost">Save</button>
+                  <label class="sr-only" for={`price-${product.id}`}>
+                    New price for {product.name}
+                  </label>
+                  <input
+                    id={`price-${product.id}`}
+                    name="priceCents"
+                    inputmode="decimal"
+                    value={(product.price_cents / 100).toFixed(2)}
+                  />
+                  <button type="submit" class="ghost">
+                    Save
+                  </button>
                 </form>
               </td>
               <td class={`num stock ${status}`}>{product.stock}</td>
@@ -99,8 +131,16 @@ const draft = {
                 <form method="post" action="/api/manage/restock" class="inline">
                   <input type="hidden" name="productId" value={product.id} />
                   <input type="hidden" name="back" value="/manage" />
-                  <label class="sr-only" for={`delta-${product.id}`}>Units to add or remove for {product.name}</label>
-                  <input id={`delta-${product.id}`} name="delta" type="number" value="10" step="1" />
+                  <label class="sr-only" for={`delta-${product.id}`}>
+                    Units to add or remove for {product.name}
+                  </label>
+                  <input
+                    id={`delta-${product.id}`}
+                    name="delta"
+                    type="number"
+                    value="10"
+                    step="1"
+                  />
                   <button type="submit">Update</button>
                 </form>
               </td>
@@ -121,49 +161,80 @@ const draft = {
     </table>
   </div>
 
-  <section class="panel" aria-labelledby="new-title" style="margin-top: 28px; max-width: 760px;">
+  <section class="panel" aria-labelledby="new-title" style="margin-top: 28px; max-width: 760px">
     <h2 id="new-title">Add a product</h2>
-    <form method="post" action="/api/manage/draft" class="grid-form" style="margin-bottom: 16px;">
+    <form method="post" action="/api/manage/draft" class="grid-form" style="margin-bottom: 16px">
       <input type="hidden" name="back" value="/manage" />
-      <div class="field"><label for="dname">Name (for the draft)</label><input id="dname" name="name" required maxlength="120" value={draft.name} /></div>
+      <div class="field">
+        <label for="dname">Name (for the draft)</label>
+        <input id="dname" name="name" required maxlength="120" value={draft.name} />
+      </div>
       <div class="field">
         <label for="ddept">Department (for the draft)</label>
         <select id="ddept" name="departmentId" required>
-          {departments.map((department) => <option value={String(department.id)} selected={draft.departmentId === department.id}>{department.name}</option>)}
+          {departments.map((department) => (
+            <option value={String(department.id)} selected={draft.departmentId === department.id}>
+              {department.name}
+            </option>
+          ))}
         </select>
       </div>
-      <div><button type="submit" class="ghost">Draft the description</button></div>
+      <div>
+        <button type="submit" class="ghost">
+          Draft the description
+        </button>
+      </div>
     </form>
-    {
-      draft.source === "llm" && (
-        <p class="flash ok" role="status">
-          Draft by {draft.provider}. Nothing is saved yet — edit it below, then add the product.
-        </p>
-      )
-    }
-    {
-      draft.source === "fallback" && (
-        <p class="flash" role="status">
-          Template draft — smart drafting isn't switched on for this store, so this is a
-          skeleton, not finished copy. Rewrite it in your own words below, then add the product.
-        </p>
-      )
-    }
+    {draft.source === "llm" && (
+      <p class="flash ok" role="status">
+        Draft by {draft.provider}. Nothing is saved yet — edit it below, then add the product.
+      </p>
+    )}
+    {draft.source === "fallback" && (
+      <p class="flash" role="status">
+        Template draft — smart drafting isn't switched on for this store, so this is a skeleton, not
+        finished copy. Rewrite it in your own words below, then add the product.
+      </p>
+    )}
     <form method="post" action="/api/manage/product" class="grid-form">
       <input type="hidden" name="back" value="/manage" />
-      <div class="field"><label for="sku">SKU</label><input id="sku" name="id" required maxlength="30" placeholder="BOO NEW01" /></div>
-      <div class="field"><label for="pname">Name</label><input id="pname" name="name" required maxlength="120" value={draft.name} /></div>
-      <div class="field wide"><label for="pdesc">Description</label><input id="pdesc" name="description" maxlength="1000" value={draft.description} /></div>
-      <div class="field"><label for="emoji">Emoji</label><input id="emoji" name="emoji" value={draft.emoji || "📦"} maxlength="8" /></div>
+      <div class="field">
+        <label for="sku">SKU</label>
+        <input id="sku" name="id" required maxlength="30" placeholder="BOO NEW01" />
+      </div>
+      <div class="field">
+        <label for="pname">Name</label>
+        <input id="pname" name="name" required maxlength="120" value={draft.name} />
+      </div>
+      <div class="field wide">
+        <label for="pdesc">Description</label>
+        <input id="pdesc" name="description" maxlength="1000" value={draft.description} />
+      </div>
+      <div class="field">
+        <label for="emoji">Emoji</label>
+        <input id="emoji" name="emoji" value={draft.emoji || "📦"} maxlength="8" />
+      </div>
       <div class="field">
         <label for="dept">Department</label>
         <select id="dept" name="departmentId" required>
-          {departments.map((department) => <option value={String(department.id)} selected={draft.departmentId === department.id}>{department.name}</option>)}
+          {departments.map((department) => (
+            <option value={String(department.id)} selected={draft.departmentId === department.id}>
+              {department.name}
+            </option>
+          ))}
         </select>
       </div>
-      <div class="field"><label for="price">Price (USD)</label><input id="price" name="priceCents" inputmode="decimal" required placeholder="12.50" /></div>
-      <div class="field"><label for="stock">Opening stock</label><input id="stock" name="stock" type="number" min="0" value="10" required /></div>
-      <div><button type="submit">Add product</button></div>
+      <div class="field">
+        <label for="price">Price (USD)</label>
+        <input id="price" name="priceCents" inputmode="decimal" required placeholder="12.50" />
+      </div>
+      <div class="field">
+        <label for="stock">Opening stock</label>
+        <input id="stock" name="stock" type="number" min="0" value="10" required />
+      </div>
+      <div>
+        <button type="submit">Add product</button>
+      </div>
     </form>
   </section>
 </Layout>

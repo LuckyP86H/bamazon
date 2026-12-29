@@ -17,32 +17,41 @@ const maxBuy = Math.min(MAX_QUANTITY, product.stock);
 ---
 
 <Layout title={product.name} description={product.description} staff={staff}>
-  <nav class="muted" aria-label="Breadcrumb"><a href="/">Shop</a> / <a href={`/?dept=${product.department_id}`}>{product.department}</a></nav>
-  <section class="detail" style="margin-top: 16px;">
-    <div class="art" aria-hidden="true">{product.emoji}</div>
+  <nav class="muted" aria-label="Breadcrumb">
+    <a href="/">Shop</a> / <a href={`/?dept=${product.department_id}`}>{product.department}</a>
+  </nav>
+  <section class="detail" style="margin-top: 16px">
+    <div class="art" aria-hidden="true">
+      {product.emoji}
+    </div>
     <div class="panel">
       <p class="dept">{product.department}</p>
       <h1>{product.name}</h1>
       <p class="price">{formatUsd(product.price_cents)}</p>
-      <p class={`stock ${status}`}>{stockLabel(product.stock)}{status === "low" && <> · restock soon</>}</p>
+      <p class={`stock ${status}`}>
+        {stockLabel(product.stock)}
+        {status === "low" && <> · restock soon</>}
+      </p>
       <p>{product.description || "No description yet."}</p>
-      {
-        status === "out" ? (
-          <p class="flash bad" role="status">This item is sold out. Check back soon.</p>
-        ) : (
-          <form class="buy" method="post" action="/api/cart">
-            <input type="hidden" name="intent" value="add" />
-            <input type="hidden" name="productId" value={product.id} />
-            <input type="hidden" name="back" value={`/products/${encodeURIComponent(product.id)}`} />
-            <label>
-              Quantity
-              <input type="number" name="quantity" value="1" min="1" max={String(maxBuy)} required />
-            </label>
-            <button type="submit">Add to cart</button>
-          </form>
-        )
-      }
-      <p class="note">Up to {maxBuy} per order. Low-stock threshold: under {LOW_STOCK}.</p>
+      {status === "out" ? (
+        <p class="flash bad" role="status">
+          This item is sold out. Check back soon.
+        </p>
+      ) : (
+        <form class="buy" method="post" action="/api/cart">
+          <input type="hidden" name="intent" value="add" />
+          <input type="hidden" name="productId" value={product.id} />
+          <input type="hidden" name="back" value={`/products/${encodeURIComponent(product.id)}`} />
+          <label>
+            Quantity
+            <input type="number" name="quantity" value="1" min="1" max={String(maxBuy)} required />
+          </label>
+          <button type="submit">Add to cart</button>
+        </form>
+      )}
+      <p class="note">
+        Up to {maxBuy} per order. Low-stock threshold: under {LOW_STOCK}.
+      </p>
     </div>
   </section>
 </Layout>

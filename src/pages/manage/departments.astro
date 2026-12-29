@@ -27,16 +27,24 @@ const signed = (cents: number) => (cents < 0 ? `−${formatUsd(-cents)}` : forma
   <h1>Department sales</h1>
   <p class="muted">Profit is sales minus overhead, worked out each time you load this page.</p>
 
-  <div class="scroll" style="margin-top: 16px;">
+  <div class="scroll" style="margin-top: 16px">
     <table aria-label="Product sales by department">
       <thead>
         <tr>
           <th scope="col">ID</th>
           <th scope="col">Department</th>
-          <th scope="col" class="num">Products</th>
-          <th scope="col" class="num">Overhead</th>
-          <th scope="col" class="num">Product sales</th>
-          <th scope="col" class="num">Total profit</th>
+          <th scope="col" class="num">
+            Products
+          </th>
+          <th scope="col" class="num">
+            Overhead
+          </th>
+          <th scope="col" class="num">
+            Product sales
+          </th>
+          <th scope="col" class="num">
+            Total profit
+          </th>
           <th scope="col">Update overhead</th>
         </tr>
       </thead>
@@ -48,14 +56,25 @@ const signed = (cents: number) => (cents < 0 ? `−${formatUsd(-cents)}` : forma
             <td class="num">{row.product_count}</td>
             <td class="num">{formatUsd(row.overhead_cents)}</td>
             <td class="num">{formatUsd(row.sales_cents)}</td>
-            <td class={`num profit ${row.profit_cents < 0 ? "neg" : "pos"}`}>{signed(row.profit_cents)}</td>
+            <td class={`num profit ${row.profit_cents < 0 ? "neg" : "pos"}`}>
+              {signed(row.profit_cents)}
+            </td>
             <td>
               <form method="post" action="/api/manage/overhead" class="inline">
                 <input type="hidden" name="departmentId" value={String(row.id)} />
                 <input type="hidden" name="back" value="/manage/departments" />
-                <label class="sr-only" for={`overhead-${row.id}`}>Overhead for {row.name}</label>
-                <input id={`overhead-${row.id}`} name="overheadCents" inputmode="decimal" value={(row.overhead_cents / 100).toFixed(2)} />
-                <button type="submit" class="ghost">Save</button>
+                <label class="sr-only" for={`overhead-${row.id}`}>
+                  Overhead for {row.name}
+                </label>
+                <input
+                  id={`overhead-${row.id}`}
+                  name="overheadCents"
+                  inputmode="decimal"
+                  value={(row.overhead_cents / 100).toFixed(2)}
+                />
+                <button type="submit" class="ghost">
+                  Save
+                </button>
               </form>
             </td>
           </tr>
@@ -63,7 +82,9 @@ const signed = (cents: number) => (cents < 0 ? `−${formatUsd(-cents)}` : forma
       </tbody>
       <tfoot>
         <tr>
-          <th scope="row" colspan="3">All departments</th>
+          <th scope="row" colspan="3">
+            All departments
+          </th>
           <td class="num">{formatUsd(totals.overhead)}</td>
           <td class="num">{formatUsd(totals.sales)}</td>
           <td class={`num profit ${totals.profit < 0 ? "neg" : "pos"}`}>{signed(totals.profit)}</td>
@@ -73,13 +94,21 @@ const signed = (cents: number) => (cents < 0 ? `−${formatUsd(-cents)}` : forma
     </table>
   </div>
 
-  <section class="panel" aria-labelledby="new-dept" style="margin-top: 28px; max-width: 640px;">
+  <section class="panel" aria-labelledby="new-dept" style="margin-top: 28px; max-width: 640px">
     <h2 id="new-dept">Create a department</h2>
     <form method="post" action="/api/manage/department" class="grid-form three">
       <input type="hidden" name="back" value="/manage/departments" />
-      <div class="field"><label for="dname">Name</label><input id="dname" name="name" required maxlength="60" /></div>
-      <div class="field"><label for="doh">Overhead (USD)</label><input id="doh" name="overheadCents" inputmode="decimal" required placeholder="10000" /></div>
-      <div><button type="submit">Create</button></div>
+      <div class="field">
+        <label for="dname">Name</label>
+        <input id="dname" name="name" required maxlength="60" />
+      </div>
+      <div class="field">
+        <label for="doh">Overhead (USD)</label>
+        <input id="doh" name="overheadCents" inputmode="decimal" required placeholder="10000" />
+      </div>
+      <div>
+        <button type="submit">Create</button>
+      </div>
     </form>
   </section>
 </Layout>
