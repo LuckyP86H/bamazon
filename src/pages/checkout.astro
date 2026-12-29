@@ -22,7 +22,9 @@ if (cart.lines.length === 0) return Astro.redirect("/cart");
   <div class="cols">
     <form class="panel" method="post" action="/api/checkout">
       <h2>Your details</h2>
-      <p class="note" style="margin: 6px 0 16px;">We use these only to show your receipt. Nothing is charged.</p>
+      <p class="note" style="margin: 6px 0 16px">
+        We use these only to show your receipt. Nothing is charged.
+      </p>
       <div class="field">
         <label for="name">Full name</label>
         <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" />
@@ -36,11 +38,15 @@ if (cart.lines.length === 0) return Astro.redirect("/cart");
 
     <aside class="panel summary" aria-labelledby="review-title">
       <h2 id="review-title">Review</h2>
-      <ul class="lines" style="margin: 12px 0;">
+      <ul class="lines" style="margin: 12px 0">
         {cart.lines.map((line) => (
-          <li class="line" style="grid-template-columns: 40px 1fr auto;">
-            <span class="thumb" aria-hidden="true">{line.product.emoji}</span>
-            <span>{line.product.name} × {line.quantity}</span>
+          <li class="line" style="grid-template-columns: 40px 1fr auto">
+            <span class="thumb" aria-hidden="true">
+              {line.product.emoji}
+            </span>
+            <span>
+              {line.product.name} × {line.quantity}
+            </span>
             <span>{formatUsd(line.lineCents)}</span>
           </li>
         ))}

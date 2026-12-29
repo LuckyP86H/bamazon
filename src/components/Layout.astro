@@ -8,7 +8,11 @@ interface Props {
   staff?: string | null;
 }
 
-const { title, description = "Bamazon: a storefront with a cart, checkout and a back office.", staff = null } = Astro.props;
+const {
+  title,
+  description = "Bamazon: a storefront with a cart, checkout and a back office.",
+  staff = null,
+} = Astro.props;
 const count = cartCount(decodeCart(Astro.cookies.get(CART_COOKIE)?.value));
 const notice = Astro.url.searchParams.get("notice");
 const error = Astro.url.searchParams.get("error");
@@ -26,15 +30,28 @@ const q = Astro.url.searchParams.get("q") ?? "";
     <title>{title} · Bamazon</title>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
     <header class="top">
       <a class="brand" href="/">
-        <span class="logo" aria-hidden="true">🛒</span>
+        <span class="logo" aria-hidden="true">
+          🛒
+        </span>
         <span>bamazon</span>
       </a>
       <form class="search" role="search" action="/" method="get">
-        <label class="sr-only" for="q">Search products</label>
-        <input id="q" name="q" type="search" placeholder="Search books, electronics, kitchen…" value={q} autocomplete="off" />
+        <label class="sr-only" for="q">
+          Search products
+        </label>
+        <input
+          id="q"
+          name="q"
+          type="search"
+          placeholder="Search books, electronics, kitchen…"
+          value={q}
+          autocomplete="off"
+        />
         <button type="submit">Search</button>
       </form>
       <nav class="nav" aria-label="Main">
@@ -42,22 +59,31 @@ const q = Astro.url.searchParams.get("q") ?? "";
         <a class="cart" href="/cart">
           <span>Cart</span>
           <span class="badge" data-count={count}>
-            {count}<span class="sr-only"> items</span>
+            {count}
+            <span class="sr-only"> items</span>
           </span>
         </a>
       </nav>
     </header>
 
     <main id="main" tabindex="-1">
-      {notice && <p class="flash ok" role="status">{notice}</p>}
-      {error && <p class="flash bad" role="alert">{error}</p>}
+      {notice && (
+        <p class="flash ok" role="status">
+          {notice}
+        </p>
+      )}
+      {error && (
+        <p class="flash bad" role="alert">
+          {error}
+        </p>
+      )}
       <slot />
     </main>
 
     <footer class="foot">
       <p>
-        Bamazon is a demo storefront. No payment is taken and no email is sent. Built with Astro on Cloudflare
-        Workers and D1.
+        Bamazon is a demo storefront. No payment is taken and no email is sent. Built with Astro on
+        Cloudflare Workers and D1.
       </p>
     </footer>
   </body>
