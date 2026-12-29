@@ -47,6 +47,7 @@
   },
   "overrides": {
     "@emnapi/runtime": "1.11.3",
+    "domutils": "^4.1.2",
     "ws": "^8.23.0"
   },
   "engines": {
