@@ -56,4 +56,3 @@ jobs:
           retention-days: 7
 
       - run: bun audit --audit-level=high
-
