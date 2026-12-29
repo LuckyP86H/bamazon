@@ -1,13 +1,15 @@
 // Post-deploy smoke test: poll the deployed storefront until it answers
 // HTTP 200 and serves the real shop page (hero copy + a seeded product),
-// or fail after ~2 minutes. Run by hand after a deploy (see the Deploy
-// steps in the README):  SMOKE_URL=https://… bun run smoke
+// or fail after ~2 minutes. Runs daily from
+// .github/workflows/smoke.yml, or by hand:  SMOKE_URL=https://… bun run smoke
 //
 // Exit codes: 0 = healthy, 1 = never became healthy, 2 = SMOKE_URL unset.
 
 const url = process.env.SMOKE_URL;
 if (!url) {
-  console.error("SMOKE_URL is not set (the production environment's DEPLOY_URL variable).");
+  console.error(
+    "SMOKE_URL is not set (set it directly, or the DEPLOY_URL repository variable in CI).",
+  );
   process.exit(2);
 }
 
@@ -20,7 +22,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 let last = "no response yet";
 for (let attempt = 1; attempt <= attempts; attempt++) {
   try {
-    const response = await fetch(url, { redirect: "follow" });
+    const response = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(15_000) });
     const body = await response.text();
     if (response.status === 200) {
       const missing = markers.filter((marker) => !body.includes(marker));
