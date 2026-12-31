@@ -33,7 +33,7 @@ function run(args: string[], capture = false): string {
 }
 
 function resolvePreviewDbId(): string {
-  const pinned = process.env.BAMAZON_PREVIEW_DB_ID;
+  const pinned = process.env.BAMAZON_PREVIEW_DB_ID?.trim();
   if (pinned) return pinned;
   const listed = run(["d1", "list", "--name", PREVIEW_DB_NAME], true).match(UUID)?.[0];
   if (listed) return listed;
@@ -49,7 +49,7 @@ function resolvePreviewDbId(): string {
 }
 
 const previewDbId = resolvePreviewDbId();
-if (previewDbId === PROD_DB_ID) {
+if (previewDbId.toLowerCase() === PROD_DB_ID) {
   console.error("Refusing to initialise preview against the production database.");
   process.exit(1);
 }
