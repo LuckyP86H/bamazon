@@ -84,7 +84,7 @@ Configuration lives in `cloudflare.config.ts` (the `@astrojs/cloudflare` 15 / `c
 3. Set the GitHub OAuth app secrets: `bunx cf workers secrets update GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`. Add `STAFF_GITHUB_LOGINS` as a comma-separated list of staff logins.
 4. Deploy: `bun run deploy`. It builds, applies any pending migrations to the production database, then deploys the prebuilt output (`.cloudflare/output/v1/`). A failed migration stops the deploy, so the previous version stays live.
 
-Preview deployments use a **separate** D1 database (`bamazon-preview`), never production: `bun run deploy:preview` initialises it (migrations + seed, via `bun run db:init:preview`) and then runs `cf previews deploy`, which rebuilds with the preview binding. Pin a specific preview database with `BAMAZON_PREVIEW_DB_ID`.
+Preview deployments use a **separate** D1 database (`bamazon-preview`), never production: `bun run deploy:preview` initialises it (migrations + seed, via `bun run db:init:preview`) and then runs `cf previews deploy`, which rebuilds with the preview binding. The preview database's ID is set in `cloudflare.config.ts`; override it with `BAMAZON_PREVIEW_DB_ID`.
 
 With Workers Builds, set the build command to `bun install && bun run build`, the deploy command to `bun run deploy`, and the preview command to `bun run deploy:preview` — the preview command must never run the production migration. Give the build API token the **D1: Edit** permission (My Profile > API Tokens); the token Cloudflare creates by default doesn't include it.
 
