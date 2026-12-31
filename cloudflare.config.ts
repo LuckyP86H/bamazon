@@ -9,7 +9,7 @@ const PROD_DB_ID = "321cbeb1-733d-453c-b686-b1d3d805e729";
 // BAMAZON_PREVIEW_DB_ID to use a different one.
 const previewDbId =
   process.env.BAMAZON_PREVIEW_DB_ID?.trim() || "aa560200-e181-45ed-9794-ed3e8be261e4";
-if (previewDbId === PROD_DB_ID) {
+if (previewDbId.toLowerCase() === PROD_DB_ID) {
   throw new Error("BAMAZON_PREVIEW_DB_ID must not be the production database ID.");
 }
 

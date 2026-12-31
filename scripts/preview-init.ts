@@ -49,7 +49,7 @@ function resolvePreviewDbId(): string {
 }
 
 const previewDbId = resolvePreviewDbId();
-if (previewDbId === PROD_DB_ID) {
+if (previewDbId.toLowerCase() === PROD_DB_ID) {
   console.error("Refusing to initialise preview against the production database.");
   process.exit(1);
 }
