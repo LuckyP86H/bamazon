@@ -9,27 +9,29 @@
   "scripts": {
     "dev": "bun run db:reset:local && astro dev",
     "build": "astro build",
-    "typecheck": "astro check",
+    "typecheck": "cf workers types && astro check",
     "lint": "oxlint --deny-warnings && oxfmt --check",
     "format": "oxfmt",
     "test": "bun test tests",
     "e2e": "playwright test",
     "knip": "knip",
-    "cf-typegen": "wrangler types",
-    "db:migrate:local": "wrangler d1 migrations apply DB --local",
-    "db:seed:local": "wrangler d1 execute DB --local --file=seed/products.sql",
-    "db:reset:local": "rm -rf .wrangler/state && CI=1 wrangler d1 migrations apply DB --local && wrangler d1 execute DB --local --file=seed/products.sql",
+    "cf-typegen": "cf workers types",
+    "db:migrate:local": "cf d1 migrations apply 321cbeb1-733d-453c-b686-b1d3d805e729 --local --dir migrations",
+    "db:seed:local": "bun scripts/d1-seed.ts --local 321cbeb1-733d-453c-b686-b1d3d805e729",
+    "db:reset:local": "rm -rf .cloudflare/state && bun run db:migrate:local && bun run db:seed:local",
     "staff:local": "bun scripts/local-staff-session.ts",
     "gif": "node scripts/record-gif.ts",
     "gif:ai": "node scripts/record-ai-gif.ts",
-    "deploy": "astro build && wrangler d1 migrations apply DB --remote && wrangler deploy -c dist/server/wrangler.json",
+    "deploy": "astro build && cf d1 migrations apply 321cbeb1-733d-453c-b686-b1d3d805e729 --dir migrations && cf deploy --prebuilt",
+    "db:init:preview": "bun scripts/preview-init.ts",
+    "deploy:preview": "bun run db:init:preview && cf previews deploy",
     "smoke": "node scripts/smoke.ts",
     "validate": "bun run lint && bun run typecheck && bun run test && bun run build && bun run knip && bun run e2e",
-    "preview": "astro build && bun run db:reset:preview && wrangler dev -c dist/server/wrangler.json --ip 127.0.0.1 --port 4321",
-    "db:reset:preview": "rm -rf dist/server/.wrangler && CI=1 wrangler d1 migrations apply DB --local -c dist/server/wrangler.json && wrangler d1 execute DB --local -c dist/server/wrangler.json --file=seed/products.sql"
+    "preview": "astro build && bun run db:reset:preview && astro preview --host 127.0.0.1 --port 4321",
+    "db:reset:preview": "bun run db:reset:local"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/cloudflare": "^15.0.1",
     "arctic": "^3.7.0",
     "astro": "^7.5.3",
     "zod": "^4.6.7"
@@ -37,13 +39,14 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
+    "@cloudflare/vite-plugin": "^2.2.3",
     "@playwright/test": "^1.66.1",
     "@types/bun": "^1.5.0",
+    "cf": "1.4.0",
     "knip": "^6.59.0",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
-    "typescript": "~6.0.3",
-    "wrangler": "^4.177.0"
+    "typescript": "~6.0.3"
   },
   "overrides": {
     "@emnapi/runtime": "1.11.3",

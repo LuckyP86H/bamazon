@@ -1,6 +1,6 @@
 /**
  * Records docs/bamazon-ai-tour.gif from the real app: builds it, resets the local database,
- * starts `wrangler dev`, and walks the AI features — the concierge, a real checkout (which
+ * starts `astro preview`, and walks the AI features — the concierge, a real checkout (which
  * gives the merchandising judge real sales to judge), the merchandising panel with a
  * deal-of-the-day approval, and a description draft.
  *
@@ -32,17 +32,7 @@ execSync("bun run db:reset:preview", {
 
 const server = spawn(
   "bun",
-  [
-    "x",
-    "wrangler",
-    "dev",
-    "-c",
-    "dist/server/wrangler.json",
-    "--ip",
-    "127.0.0.1",
-    "--port",
-    String(PORT),
-  ],
+  ["x", "astro", "preview", "--host", "127.0.0.1", "--port", String(PORT)],
   { cwd: root, stdio: "ignore", detached: true },
 );
 
