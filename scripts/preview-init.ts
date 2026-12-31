@@ -33,7 +33,7 @@ function run(args: string[], capture = false): string {
 }
 
 function resolvePreviewDbId(): string {
-  const pinned = process.env.BAMAZON_PREVIEW_DB_ID;
+  const pinned = process.env.BAMAZON_PREVIEW_DB_ID?.trim();
   if (pinned) return pinned;
   const listed = run(["d1", "list", "--name", PREVIEW_DB_NAME], true).match(UUID)?.[0];
   if (listed) return listed;
